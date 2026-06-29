@@ -1,0 +1,391 @@
+/* ── Outer UI layer — sits above the Canvas ─────────────────── */
+.aviator-ui {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  font-family: 'Dela Gothic One', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #f1d796;
+  user-select: none;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.aviator-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.aviator-header h1 {
+  font-size: 3.85rem;
+  line-height: 0.8;
+  margin: 0;
+  font-weight: 400;
+}
+
+.aviator-header h1 span {
+  font-size: 0.85rem;
+  display: block;
+  margin: 0 0 -0.75rem -12.5rem;
+}
+
+.aviator-header h2 {
+  font-size: 1rem;
+  font-weight: 400;
+  margin: 0.25rem 0 0;
+}
+
+/* ── Score row ──────────────────────────────────────────────── */
+.score {
+  display: flex;
+  justify-content: center;
+  margin: 1rem 0 0;
+}
+
+.score__content {
+  position: relative;
+  padding: 0 1.2rem;
+  text-align: center;
+}
+
+.score__content + .score__content {
+  border-left: 1px solid #ab9c77;
+}
+
+.score__label {
+  font-size: 0.6rem;
+  letter-spacing: 0.15rem;
+  text-transform: uppercase;
+  color: #f1d796;
+  margin-bottom: 0.4rem;
+}
+
+.score__value {
+  font-weight: bold;
+  color: #f1d796;
+}
+
+.score__value--level { font-size: 1.6rem; line-height: 1; }
+.score__value--dist  { font-size: 1.85rem; line-height: 1; }
+.score__value--coins { font-size: 1.6rem; line-height: 1; color: #FFD700; }
+
+.level-circle {
+  position: absolute;
+  left: 50%;
+  width: 46px;
+  margin: -37px 0 0 -23px;
+  transform: rotate(-90deg);
+}
+
+/* ── Hearts ─────────────────────────────────────────────────── */
+.hearts {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.heart {
+  font-size: 1.2rem;
+  transition: opacity 0.15s;
+}
+
+.heart.lost { opacity: 0.15; }
+
+/* ── Level announcer ────────────────────────────────────────── */
+.new-level {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  visibility: hidden;
+  color: #fff;
+}
+
+.new-level.animating {
+  animation-name: levelScale;
+  animation-timing-function: ease-in-out;
+}
+
+.new-level-label { font-size: 3rem; font-weight: 600; line-height: 1; }
+.new-level-num   { font-size: 12rem; font-weight: bold; line-height: 1; }
+
+@keyframes levelScale {
+  from { transform: scale(0.5); opacity: 1; }
+  to   { transform: scale(5);   opacity: 0; }
+}
+
+/* ── Danger Zone Warning ─────────────────────────────────────── */
+.danger-warning {
+  position: fixed;
+  bottom: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  pointer-events: none;
+  animation: dangerPulse 0.6s ease-in-out infinite alternate;
+}
+.danger-warning__text {
+  font-size: 1.4rem;
+  color: #ff4444;
+  text-shadow: 0 0 12px rgba(255,68,68,0.9), 0 2px 4px rgba(0,0,0,0.6);
+  letter-spacing: 0.05em;
+}
+.danger-warning__timer {
+  font-size: 3rem;
+  color: #ff4444;
+  text-shadow: 0 0 20px rgba(255,68,68,0.9), 0 2px 4px rgba(0,0,0,0.6);
+  line-height: 1;
+}
+@keyframes dangerPulse {
+  from { opacity: 1;   transform: translateX(-50%) scale(1);    }
+  to   { opacity: 0.6; transform: translateX(-50%) scale(1.06); }
+}
+
+/* ── Replay overlay ─────────────────────────────────────────── */
+.replay-msg {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  letter-spacing: 0.4rem;
+  text-transform: uppercase;
+  color: #eb5b4a;
+  pointer-events: all;
+  cursor: pointer;
+}
+
+/* ── Intro screen ───────────────────────────────────────────── */
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 14, 53, 0.85);
+  pointer-events: all;
+  z-index: 20;
+}
+
+.intro-screen h2 {
+  font-size: 3rem;
+  margin: 0 0 0.5rem;
+}
+
+.intro-screen p {
+  font-size: 1rem;
+  margin: 0 0 2rem;
+  color: #d6483b;
+  letter-spacing: 0.2rem;
+  text-transform: uppercase;
+}
+
+.intro-screen .start-btn {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: transparent;
+  color: #f1d796;
+  font-family: inherit;
+  font-size: 1.1rem;
+  border: 2px solid #f1d796;
+  cursor: pointer;
+  letter-spacing: 0.15rem;
+  text-transform: uppercase;
+}
+
+.intro-screen .start-btn:hover { background: rgba(241,215,150,0.1); }
+
+/* ── Score screen ───────────────────────────────────────────── */
+.score-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 2, 9, 0.76);
+  pointer-events: all;
+  z-index: 20;
+}
+
+.score-screen__card {
+  background: #0e0e35;
+  border-radius: 2rem;
+  padding: 2.5rem 3rem;
+  text-align: center;
+  min-width: 320px;
+}
+
+.score-screen__card h2 {
+  font-size: 1.8rem;
+  margin: 0 0 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(100,100,100,0.3);
+}
+
+.score-screen__lines {
+  display: table;
+  width: 100%;
+}
+
+.score-screen__lines > div {
+  display: table-row;
+}
+
+.score-screen__lines > div > span {
+  display: table-cell;
+  text-align: left;
+  padding: 5px 4px;
+  font-size: 0.9rem;
+}
+
+.score-screen__lines > div > span:last-child {
+  text-align: right;
+  padding-left: 50px;
+  color: #FFD700;
+}
+
+.score-screen__card p {
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  color: #ab9c77;
+  letter-spacing: 0.15rem;
+}
+
+/* ── Vehicle selection ───────────────────────────────────────── */
+.vehicle-tabs {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.vehicle-tab {
+  padding: 0.55rem 1.4rem;
+  border: 2px solid rgba(241,215,150,0.35);
+  border-radius: 0.6rem;
+  background: transparent;
+  color: rgba(241,215,150,0.5);
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  letter-spacing: 0.08rem;
+  transition: all 0.15s;
+}
+
+.vehicle-tab:hover {
+  border-color: rgba(241,215,150,0.65);
+  color: rgba(241,215,150,0.85);
+  background: rgba(241,215,150,0.06);
+}
+
+.vehicle-tab.active {
+  border-color: #f1d796;
+  color: #f1d796;
+  background: rgba(241,215,150,0.12);
+}
+
+/* ── Skin dot selector ───────────────────────────────────────── */
+.skin-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.skin-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(241,215,150,0.4);
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s;
+  flex-shrink: 0;
+}
+
+.skin-dot:hover {
+  transform: scale(1.25);
+  border-color: rgba(241,215,150,0.75);
+}
+
+.skin-dot.active {
+  border-color: #f1d796;
+  transform: scale(1.3);
+  box-shadow: 0 0 0 2px rgba(241,215,150,0.25);
+}
+
+.skin-label {
+  font-size: 0.75rem;
+  color: rgba(241,215,150,0.7);
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+  min-width: 6rem;
+  text-align: left;
+}
+
+/* ── Stat bars ───────────────────────────────────────────────── */
+.vehicle-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 260px;
+  margin-bottom: 1.25rem;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.stat-row__label {
+  font-size: 0.65rem;
+  letter-spacing: 0.12rem;
+  text-transform: uppercase;
+  color: rgba(241,215,150,0.65);
+  width: 3.5rem;
+  flex-shrink: 0;
+}
+
+.stat-row__track {
+  flex: 1;
+  height: 6px;
+  background: rgba(241,215,150,0.12);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.stat-row__fill {
+  height: 100%;
+  border-radius: 3px;
+  background: #f1d796;
+  transition: width 0.3s ease;
+}
+
+.stat-row__fill--speed   { background: #f25346; }
+.stat-row__fill--agility { background: #f1d796; }
+.stat-row__fill--armor   { background: #68c4a0; }
+
+/* ── Flavor text ─────────────────────────────────────────────── */
+.vehicle-flavor {
+  font-size: 0.75rem;
+  color: rgba(241,215,150,0.55);
+  letter-spacing: 0.1rem;
+  text-align: center;
+  margin-bottom: 1.75rem;
+  max-width: 280px;
+  line-height: 1.5;
+}
